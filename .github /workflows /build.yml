@@ -1,0 +1,43 @@
+name: Build VS41OS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned Archive
+        run: |
+          xcodebuild -project VS41OS.xcodeproj \
+            -scheme VS41OS \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/VS41OS.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA for SideStore
+        run: |
+          mkdir -p build/Payload
+          cp -r build/VS41OS.xcarchive/Products/Applications/VS41OS.app build/Payload/
+          cd build && zip -r VS41OS.ipa Payload
+
+      - name: Upload VS41OS.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VS41OS-unsigned-ipa
+          path: build/VS41OS.ipa
