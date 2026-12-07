@@ -1,0 +1,28 @@
+name: VS41OS
+options:
+  bundleIdPrefix: com.vs41os
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  VS41OS:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Engine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vs41os.app
+        CLANG_CXX_LANGUAGE_STANDARD: c++20
+        SWIFT_OBJC_BRIDGING_HEADER: App/VS41OS-Bridging-Header.h
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportsDocumentBrowser: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait"
+    frameworks:
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: GameController.framework
